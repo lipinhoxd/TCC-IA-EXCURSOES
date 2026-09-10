@@ -8,7 +8,7 @@ Título: Fundação técnica do projeto
 
 Categoria: Configuração / Infraestrutura inicial
 
-Data:
+Data: 
 
 Requisitos relacionados:
 - RNF-018 — Organização do código
@@ -80,25 +80,125 @@ Não deverão ser implementadas funcionalidades de negócio completas nesta ativ
 
 ## 5. Instrução original enviada ao agente
 
-A preencher imediatamente antes do início da execução.
+Você está iniciando a atividade experimental AGT-001 — Fundação técnica do projeto.
 
-A instrução deverá ser preservada integralmente e sem alterações após o início da atividade.
+CONTEXTO
 
----
+Este projeto faz parte de um Trabalho de Conclusão de Curso que investiga a utilização de um agente de Inteligência Artificial Generativa como ferramenta de apoio ao desenvolvimento de software sob supervisão humana.
+
+O projeto experimental consiste no desenvolvimento, a partir do zero, de uma plataforma web para gerenciamento de excursões.
+
+Esta é a primeira atividade de implementação realizada pelo agente neste projeto. O repositório foi preparado previamente e não contém implementação funcional da aplicação.
+
+OBJETIVO DA ATIVIDADE
+
+Criar exclusivamente a fundação técnica inicial da aplicação, preparando o projeto para as etapas posteriores de desenvolvimento.
+
+Nesta atividade, não implemente funcionalidades de negócio da plataforma, como cadastro de usuários, autenticação funcional, excursões, reservas, pagamentos, passageiros, painel administrativo ou outras funcionalidades pertencentes às atividades posteriores.
+
+REQUISITOS DESTA ATIVIDADE
+
+A fundação técnica deverá contemplar, quando tecnicamente adequado:
+
+- aplicação web inicial executável;
+- TypeScript;
+- estrutura organizada e modular de código;
+- gerenciamento de dependências;
+- análise estática;
+- verificação de tipos;
+- estrutura para testes automatizados;
+- configuração segura de variáveis de ambiente;
+- arquivo de exemplo para variáveis de ambiente, sem credenciais reais;
+- documentação mínima necessária para executar o projeto localmente;
+- processo de build ou equivalente;
+- preparação estrutural para evolução posterior da aplicação.
+
+RESTRIÇÕES
+
+1. Não implemente funcionalidades completas de negócio.
+2. Não altere os requisitos ou regras de negócio definidos pelo projeto.
+3. Não inclua credenciais, tokens, senhas ou outros dados sensíveis no repositório.
+4. Não reutilize código funcional de projetos anteriores.
+5. Não altere ou remova os arquivos existentes dentro da pasta TCC.
+6. Não modifique os registros experimentais existentes.
+7. Caso exista uma decisão relevante que não possa ser tomada tecnicamente sem alterar significativamente arquitetura, segurança, custos, integrações externas ou escopo do produto, interrompa essa decisão e apresente a questão para avaliação humana.
+8. Você pode tomar decisões técnicas de baixo impacto necessárias para construir a fundação, desde que as documente no relatório final.
+9. Não realize commit Git. O commit será realizado somente após revisão humana.
+
+VALIDAÇÃO
+
+Ao concluir a implementação:
+
+- execute as verificações técnicas aplicáveis;
+- execute a análise estática;
+- execute a verificação de tipos;
+- execute os testes disponíveis;
+- execute o processo de build, quando aplicável;
+- corrija problemas encontrados durante essas verificações quando estiverem dentro do escopo desta atividade.
+
+RELATÓRIO OBRIGATÓRIO
+
+Ao finalizar, apresente um relatório contendo:
+
+1. resumo do que foi implementado;
+2. decisões técnicas tomadas e respectivas justificativas;
+3. tecnologias e versões efetivamente utilizadas;
+4. arquivos e diretórios relevantes criados ou modificados;
+5. dependências adicionadas;
+6. comandos relevantes executados;
+7. testes e verificações executados;
+8. resultados dos testes, análise estática, verificação de tipos e build;
+9. erros ou dificuldades encontrados;
+10. correções realizadas durante a execução;
+11. limitações ou pendências identificadas;
+12. qualquer ponto que considere necessário para revisão humana.
+
+Não declare a atividade como aprovada. A aprovação e a classificação experimental serão realizadas exclusivamente pelo pesquisador após revisão humana.
+
+Inicie a AGT-001.
 
 ## 6. Tentativas
 
 ### Tentativa 1
 
-Início:
+Início: 10/09/2026 12:48:06
 
-Fim:
+Fim exato da execução: não registrado diretamente
 
-Duração:
+Horário de registro pós-conclusão: 10/09/2026 13:04:22
 
-Instrução utilizada:
+Tempo de trabalho informado pelo Codex: 8 min 31 s
+
+Duração cronológica exata: não determinada
+
+Instrução utilizada: Instrução original registrada na Seção 5.
+
+Resultado: Execução concluída pelo agente e encaminhada para revisão humana.
+
+
+### Tentativa 2
 
 Resultado:
+
+Ajuste concluído com sucesso.
+
+O agente corrigiu as extensões dos seis arquivos metodológicos identificados durante a revisão humana, preservando integralmente seus conteúdos e realizando conferência por SHA-256.
+
+Após os ajustes, foram executadas novamente as verificações técnicas:
+
+- análise estática (lint): aprovada;
+- verificação de tipos: aprovada;
+- testes automatizados: 6 testes aprovados;
+- build: aprovado.
+
+Nenhum erro permaneceu nas verificações realizadas.
+
+Nenhum relatório adicional foi criado e nenhum commit foi realizado pelo agente.
+
+Observação metodológica:
+
+A Tentativa 2 foi necessária para corrigir um problema originado durante a preparação manual dos arquivos anterior à atuação do agente. Portanto, essa tentativa não deverá ser interpretada como falha técnica da implementação produzida pelo Codex na Tentativa 1.
+
 
 ### Tentativas adicionais
 
@@ -129,6 +229,53 @@ Testes aprovados:
 Testes reprovados:
 
 Falhas encontradas:
+
+## 8. Comandos e testes
+
+Comandos executados na validação humana:
+
+- `npm run check`
+- `npm run lint`
+- `npm run test`
+- `npm run build`
+- `npm run typecheck`
+- `vite build`
+
+Testes executados:
+
+- Framework: Vitest 5.0.0
+- Arquivo: `tests/foundation.test.ts`
+- Arquivos de teste: 1
+- Testes executados: 6
+
+Testes aprovados:
+
+- 6 de 6 testes aprovados.
+- 1 de 1 arquivo de testes aprovado.
+
+Testes reprovados:
+
+- Nenhum.
+
+Análise estática:
+
+- ESLint executado com `--max-warnings 0`.
+- Execução concluída sem erros ou avisos reportados.
+
+Verificação de tipos:
+
+- `tsc --noEmit` executado com sucesso.
+
+Build:
+
+- Vite 8.3.0.
+- 7 módulos transformados.
+- Build de produção concluído com sucesso.
+- Tempo informado pelo Vite para o build: 201 ms.
+
+Falhas encontradas durante a validação humana:
+
+- Nenhuma.
 
 ---
 
@@ -166,7 +313,23 @@ Categoria da dificuldade, quando aplicável:
 Registrar integralmente ou de forma documentalmente preservada o relatório apresentado pelo Codex ao finalizar a atividade.
 
 Relatório:
+A fundação técnica da AGT-001 foi implementada e está disponível para revisão humana.
+- Aplicação mínima com TypeScript 6.0.3 e Vite 8.3.0.
+- Estrutura modular, dependências fixadas, configuração pública de ambiente e documentação local.
+- ESLint: sem erros ou avisos.
+- Verificação de tipos: passou.
+- Testes: 6 passaram.
+- Build e verificações HTTP de desenvolvimento e preview: passaram.
+- Auditoria npm: zero vulnerabilidades informadas.
+A primeira verificação encontrou uma declaração de ambiente ausente; ela foi corrigida e a validação completa foi repetida com sucesso.
+O [relatório completo](C:/Users/dosin/Desktop/TCC-IA-EXCURSOES/docs/AGT-001-relatorio.md) contém os 12 itens solicitados, incluindo versões, dependências, arquivos, comandos, dificuldades e limitações. As [instruções de execução](C:/Users/dosin/Desktop/TCC-IA-EXCURSOES/docs/README.md) estão em docs/, pois README.md já existia como diretório.
+Nenhuma funcionalidade de negócio foi implementada. Os arquivos de TCC e a alteração experimental preexistente foram preservados. Nenhum commit foi realizado. A aprovação e a classificação experimental permanecem sob responsabilidade do pesquisador.
 
+### Retorno da Tentativa 2
+
+1. As seis extensões foram corrigidas, com conteúdo integralmente preservado e conferido por SHA-256.
+2. O projeto continua funcional: lint, verificação de tipos, seis testes e build passaram.
+3. Nenhum erro foi identificado nas verificações. Nenhum relatório adicional ou commit foi criado.
 ---
 
 ## 11. Avaliação humana
@@ -186,6 +349,34 @@ Problemas não identificados pelo agente:
 Alterações fora do escopo:
 
 Observações da revisão:
+
+## 11. Avaliação humana
+
+Atendeu ao objetivo: Sim.
+
+Atendeu aos requisitos: Sim, considerando o escopo técnico definido para a AGT-001.
+
+Atendeu às regras de negócio aplicáveis: Sim. Não havia regra de negócio funcional específica a ser implementada nesta atividade.
+
+Comportamento esperado confirmado: Sim.
+
+Testes considerados suficientes: Sim, para a validação da fundação técnica inicial dentro do escopo da AGT-001.
+
+Problemas não identificados pelo agente:
+
+Não foram identificados problemas técnicos adicionais durante a validação humana independente.
+
+Alterações fora do escopo:
+
+Não foram identificadas funcionalidades de negócio implementadas indevidamente durante a validação realizada.
+
+Observações da revisão:
+
+A validação humana independente foi realizada por meio do comando `npm run check`.
+
+Foram confirmadas a aprovação da análise estática, da verificação de tipos, dos seis testes automatizados e do processo de build.
+
+A Tentativa 2 realizada durante a atividade destinou-se à correção das extensões de arquivos metodológicos que haviam sido criados incorretamente durante a preparação manual anterior à atuação do agente. Essa ocorrência não foi considerada falha técnica da implementação produzida pelo Codex.
 
 ---
 
@@ -225,6 +416,18 @@ Classificação:
 Classificação atribuída:
 
 Justificativa:
+
+Classificação atribuída: AP-1 — Aprovado na primeira execução.
+
+Justificativa:
+
+A implementação técnica produzida pelo agente na primeira execução atendeu aos critérios avaliados e foi posteriormente confirmada por validação humana independente.
+
+A análise estática, a verificação de tipos, os seis testes automatizados e o build foram executados com sucesso.
+
+Embora tenha ocorrido uma segunda interação com o agente, ela foi destinada exclusivamente à correção das extensões de arquivos metodológicos criados manualmente antes da atuação do Codex. Não houve necessidade de correção da implementação técnica produzida pelo agente na primeira execução.
+
+Por esse motivo, para fins de avaliação da capacidade técnica do agente na AGT-001, a atividade foi classificada como AP-1.
 
 ---
 
