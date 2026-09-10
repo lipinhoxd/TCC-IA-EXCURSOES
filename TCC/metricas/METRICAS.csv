@@ -1,2 +1,3 @@
 ID,Categoria,Duracao_Minutos,Tentativas,Testes_Executados,Testes_Aprovados,Testes_Reprovados,Erros_Dificuldades,Nova_Instrucao,Intervencao_Humana,Tipo_Intervencao,Classificacao,Commit
 AGT-001,Configuracao_Infraestrutura,8.52,2,6,6,0,1,Sim,Nao,Nao_aplicavel,AP-1,7971f06
+AGT-002,Banco_Dados_Persistencia,4.47,1,48,48,0,0,Nao,Nao,Nao_aplicavel,AP-1,08075d2
