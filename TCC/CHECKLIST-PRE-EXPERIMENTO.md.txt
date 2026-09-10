@@ -35,8 +35,8 @@ Atividade seguinte: AGT-001 — Fundação técnica do projeto
 - [x] Git instalado
 - [x] Git configurado
 - [x] Repositório Git inicializado
-- [ ] Commit inicial da baseline realizado
-- [ ] Hash do commit inicial registrado
+- [x] Commit inicial da baseline realizado
+- [x] Hash do commit inicial registrado
 
 ## 4. Ambiente técnico
 

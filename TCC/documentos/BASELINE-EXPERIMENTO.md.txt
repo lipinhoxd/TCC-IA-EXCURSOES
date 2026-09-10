@@ -41,9 +41,8 @@ Repositório Git inicializado: Sim
 
 Identidade do Git configurada: Sim
 
-Commit da baseline: ainda não realizado.
-
-Hash da baseline: ainda não disponível.
+Commit da baseline: realizado.
+Hash da baseline: 789dfa5
 
 ## 6. Utilização do agente
 
