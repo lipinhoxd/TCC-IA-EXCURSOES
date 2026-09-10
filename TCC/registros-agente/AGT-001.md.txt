@@ -1,0 +1,251 @@
+# AGT-001 — Fundação técnica do projeto
+
+## 1. Identificação
+
+ID da atividade: AGT-001
+
+Título: Fundação técnica do projeto
+
+Categoria: Configuração / Infraestrutura inicial
+
+Data:
+
+Requisitos relacionados:
+- RNF-018 — Organização do código
+- RNF-019 — Padronização
+- RNF-020 — Modularidade
+- RNF-021 — Documentação técnica
+- RNF-022 — Testes automatizados
+- RNF-023 — Validação antes da integração
+- RNF-024 — Prevenção de regressões
+- RNF-025 — Controle de versão
+- RNF-026 — Rastreabilidade experimental
+
+Regras de negócio relacionadas:
+
+Nenhuma regra de negócio funcional específica nesta etapa.
+
+---
+
+## 2. Objetivo
+
+Criar a fundação técnica inicial da plataforma web experimental para gerenciamento de excursões, estabelecendo uma estrutura adequada para o desenvolvimento das funcionalidades posteriores.
+
+A atividade deverá preparar o projeto para evolução incremental, testes, manutenção e rastreabilidade, sem implementar funcionalidades de negócio que pertencem às atividades posteriores.
+
+---
+
+## 3. Resultado esperado
+
+Ao final da atividade, espera-se que exista uma aplicação web inicial tecnicamente funcional e executável, contendo a estrutura básica necessária para o desenvolvimento posterior do sistema.
+
+A fundação deverá contemplar, quando tecnicamente adequado:
+
+- framework web;
+- TypeScript;
+- estrutura inicial de diretórios;
+- gerenciamento de dependências;
+- configuração de desenvolvimento;
+- análise estática;
+- verificação de tipos;
+- estrutura de testes;
+- configuração básica de variáveis de ambiente;
+- arquivo de exemplo para variáveis de ambiente;
+- documentação mínima para execução local;
+- validação de build ou procedimento equivalente.
+
+Não deverão ser implementadas funcionalidades de negócio completas nesta atividade.
+
+---
+
+## 4. Critérios de aceitação
+
+- [ ] Projeto web inicial criado e executável.
+- [ ] TypeScript configurado.
+- [ ] Estrutura de código organizada e adequada à evolução do projeto.
+- [ ] Gerenciador de dependências configurado.
+- [ ] Análise estática disponível.
+- [ ] Verificação de tipos disponível.
+- [ ] Estrutura de testes disponível.
+- [ ] Pelo menos uma validação técnica do ambiente realizada.
+- [ ] Processo de build ou equivalente validado, quando aplicável.
+- [ ] Arquivo de exemplo para variáveis de ambiente criado, sem credenciais reais.
+- [ ] Instruções mínimas de execução documentadas.
+- [ ] Nenhuma credencial sensível versionada.
+- [ ] Nenhuma funcionalidade de negócio fora do escopo implementada.
+- [ ] Alterações realizadas pelo agente identificáveis.
+- [ ] Resultado submetido à revisão humana.
+
+---
+
+## 5. Instrução original enviada ao agente
+
+A preencher imediatamente antes do início da execução.
+
+A instrução deverá ser preservada integralmente e sem alterações após o início da atividade.
+
+---
+
+## 6. Tentativas
+
+### Tentativa 1
+
+Início:
+
+Fim:
+
+Duração:
+
+Instrução utilizada:
+
+Resultado:
+
+### Tentativas adicionais
+
+Registrar cada nova tentativa separadamente quando aplicável.
+
+---
+
+## 7. Alterações realizadas pelo agente
+
+Arquivos criados:
+
+Arquivos modificados:
+
+Arquivos removidos:
+
+Resumo das alterações:
+
+---
+
+## 8. Comandos e testes
+
+Comandos executados:
+
+Testes executados:
+
+Testes aprovados:
+
+Testes reprovados:
+
+Falhas encontradas:
+
+---
+
+## 9. Erros e dificuldades
+
+Erros identificados:
+
+Dificuldades identificadas:
+
+Limitações observadas:
+
+Comportamentos inesperados:
+
+Categoria da dificuldade, quando aplicável:
+
+- interpretação de requisito;
+- ausência ou insuficiência de contexto;
+- implementação incompleta;
+- erro de lógica;
+- violação de regra de negócio;
+- integração;
+- banco de dados;
+- autenticação/autorização;
+- falha em teste;
+- alteração não solicitada;
+- dependência;
+- limitação da ferramenta;
+- decisão técnica inadequada;
+- outro.
+
+---
+
+## 10. Relatório do agente
+
+Registrar integralmente ou de forma documentalmente preservada o relatório apresentado pelo Codex ao finalizar a atividade.
+
+Relatório:
+
+---
+
+## 11. Avaliação humana
+
+Atendeu ao objetivo:
+
+Atendeu aos requisitos:
+
+Atendeu às regras de negócio aplicáveis:
+
+Comportamento esperado confirmado:
+
+Testes considerados suficientes:
+
+Problemas não identificados pelo agente:
+
+Alterações fora do escopo:
+
+Observações da revisão:
+
+---
+
+## 12. Intervenção humana
+
+Houve intervenção humana: Sim / Não
+
+Tipo de intervenção:
+
+- esclarecimento de requisito;
+- correção de regra de negócio;
+- decisão de arquitetura;
+- alteração manual de código;
+- segurança;
+- banco de dados;
+- interface;
+- integração;
+- testes;
+- configuração;
+- outro.
+
+Descrição da intervenção:
+
+Motivo:
+
+---
+
+## 13. Classificação final
+
+Classificação:
+
+- AP-1 — Aprovado na primeira execução
+- AP-2 — Aprovado após correção pelo agente
+- AP-3 — Aprovado com intervenção humana
+- RP — Reprovado
+
+Classificação atribuída:
+
+Justificativa:
+
+---
+
+## 14. Controle de versão
+
+Commit relacionado:
+
+Hash:
+
+---
+
+## 15. Evidências
+
+Registrar arquivos, logs, capturas de tela, resultados de testes ou demais evidências relacionadas à atividade.
+
+Evidências:
+
+---
+
+## 16. Observações finais
+
+Registrar informações adicionais relevantes para posterior análise do experimento.
+
+Observações:

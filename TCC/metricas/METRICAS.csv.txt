@@ -1,0 +1,1 @@
+ID,Categoria,Duracao_Minutos,Tentativas,Testes_Executados,Testes_Aprovados,Testes_Reprovados,Erros_Dificuldades,Nova_Instrucao,Intervencao_Humana,Tipo_Intervencao,Classificacao,Commit
