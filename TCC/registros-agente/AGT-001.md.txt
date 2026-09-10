@@ -433,10 +433,9 @@ Por esse motivo, para fins de avaliação da capacidade técnica do agente na AG
 
 ## 14. Controle de versão
 
-Commit relacionado:
+Commit relacionado: AGT-001: fundação técnica do projeto
 
-Hash:
-
+Hash: 7971f06
 ---
 
 ## 15. Evidências
