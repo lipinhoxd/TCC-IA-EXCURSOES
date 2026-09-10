@@ -2,9 +2,13 @@ import { ApiError, apiRequest } from './api';
 import type { ApiRequest, UserProfile } from './api';
 
 type Screen = 'login' | 'register' | 'recovery' | 'reset';
+export interface AccessOptions {
+  initialScreen?: Screen;
+  onSessionChange?: (authenticated: boolean) => void;
+}
 type Field = { key: string; label: string; type?: string; autocomplete?: string; value?: string; minLength?: number; maxLength?: number };
 
-export async function mountAccess(root: HTMLElement, request: ApiRequest = apiRequest): Promise<void> {
+export async function mountAccess(root: HTMLElement, request: ApiRequest = apiRequest, options: AccessOptions = {}): Promise<void> {
   const section = document.createElement('section');
   section.className = 'access-card';
   section.setAttribute('aria-label', 'Acesso à conta');
@@ -74,6 +78,7 @@ export async function mountAccess(root: HTMLElement, request: ApiRequest = apiRe
   const phone: Field = { key: 'phone', label: 'Telefone/WhatsApp com DDD', type: 'tel', autocomplete: 'tel', maxLength: 30 };
 
   function show(screen: Screen): void {
+    if (!currentUser) options.onSessionChange?.(false);
     const titles = { login: 'Entrar', register: 'Criar conta', recovery: 'Recuperar acesso', reset: 'Definir nova senha' };
     start(titles[screen]);
     if (screen === 'login') {
@@ -111,6 +116,7 @@ export async function mountAccess(root: HTMLElement, request: ApiRequest = apiRe
 
   function profile(): void {
     if (!currentUser) return;
+    options.onSessionChange?.(true);
     const user = currentUser;
     start('Meu perfil');
     const details = document.createElement('dl');
@@ -140,9 +146,9 @@ export async function mountAccess(root: HTMLElement, request: ApiRequest = apiRe
   start('Verificando acesso…');
   try {
     const result = await request('/api/me');
-    if (result.user) { currentUser = result.user; profile(); } else show('login');
+    if (result.user) { currentUser = result.user; profile(); } else show(options.initialScreen ?? 'login');
   } catch (error) {
-    show('login');
+    show(options.initialScreen ?? 'login');
     if (!(error instanceof ApiError && error.status === 401)) message('Serviço de acesso indisponível. Tente novamente.', true);
   }
 }

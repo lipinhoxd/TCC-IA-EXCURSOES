@@ -3,6 +3,7 @@
 Aplicação TypeScript com fundação web (AGT-001), persistência SQLite (AGT-002) e
 cadastro, login, perfil e estrutura interna de recuperação de acesso (AGT-003).
 Consulte [Persistência](./persistencia.md) e [Autenticação](./autenticacao.md).
+Área pública e relatório da retomada: [AGT-004](./AGT-004-relatorio.md).
 
 ## Executar localmente
 
@@ -65,6 +66,7 @@ Os servidores locais escutam somente em `127.0.0.1` por padrão.
 
 - `src/main.ts`: ponto de entrada e montagem da aplicação.
 - `src/app/`: composição da interface inicial.
+- `src/public/`: páginas públicas, navegação por hash e componentes compartilhados.
 - `src/config/`: leitura da configuração pública.
 - `src/styles.css`: estilos básicos da página.
 - `src/auth/`: formulários de acesso e cliente HTTP, sem segredos persistidos no navegador.
