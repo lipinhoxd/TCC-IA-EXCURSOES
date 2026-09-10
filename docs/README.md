@@ -1,7 +1,9 @@
 # Fundação técnica — AGT-001
 
 Aplicação web mínima em TypeScript. Exibe apenas o nome da aplicação e uma mensagem
-de desenvolvimento. Não contém funcionalidades de negócio, backend ou persistência.
+de desenvolvimento. A AGT-002 acrescenta persistência SQLite exclusiva do Node.js,
+sem API HTTP ou funcionalidades de negócio. Consulte [Persistência](./persistencia.md)
+para criar o banco, entender o modelo e conhecer seus limites.
 
 ## Executar localmente
 
@@ -55,17 +57,19 @@ Os servidores locais escutam somente em `127.0.0.1` por padrão.
 - `src/config/`: leitura da configuração pública.
 - `src/styles.css`: estilos básicos da página.
 - `tests/`: testes técnicos automatizados, sem casos de negócio.
+- `server/db/`: conexão SQLite, transações e migrations; não importado pelo frontend.
 - `docs/`: instruções técnicas e relatório desta entrega.
 - `TCC/`: documentação experimental existente, preservada.
 
 O arquivo `package-lock.json` fixa a árvore de dependências; use `npm ci` para
 reproduzir a instalação. Dependências de ferramentas são de desenvolvimento.
-Não há dependências de execução da aplicação no navegador.
+Não há dependências de execução da aplicação no navegador. A persistência usa
+`node:sqlite`, incluído no Node.js, sem pacote adicional.
 
 Novos módulos devem ser introduzidos conforme as atividades autorizadas, mantendo
-separação entre interface e configuração. Framework de interface, API, banco, ORM,
-autenticação, hospedagem e integrações não foram definidos nesta fundação. Essas
-decisões dependem dos requisitos das próximas atividades e da supervisão humana.
+separação entre interface e configuração. A persistência utiliza SQLite e SQL
+parametrizado sem ORM. Framework de interface, API, autenticação, hospedagem e
+integrações dependem dos requisitos das próximas atividades e da supervisão humana.
 
 O caminho `README.md` na raiz já existia como diretório e foi preservado; por isso
 as instruções estão neste arquivo.
