@@ -9,6 +9,8 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "dev:api": "node --env-file-if-exists=.env.local --watch server/main.ts",
+    "start:api": "node --env-file-if-exists=.env.local server/main.ts",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

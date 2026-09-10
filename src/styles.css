@@ -22,3 +22,24 @@ h1 {
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
+
+.access-card {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #c7d2dc;
+  border-radius: .5rem;
+  background: #fff;
+}
+
+form, label { display: grid; gap: .5rem; }
+form { gap: 1rem; margin-block: 1rem; }
+input, button { font: inherit; padding: .65rem; border: 1px solid #718596; border-radius: .3rem; }
+input { min-width: 0; }
+button { background: #163e5b; color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #b05d00; outline-offset: 3px; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+dt { font-weight: 600; }
+dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+.error { color: #a01919; }
+.notice { color: #163e5b; }

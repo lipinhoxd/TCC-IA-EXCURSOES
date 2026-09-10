@@ -1,5 +1,9 @@
 # Persistência local
 
+Esta página descreve a base introduzida na AGT-002. A AGT-003 acrescenta API de
+acesso, sessões e recuperação por migration incremental; veja
+[Autenticação](./autenticacao.md) para essas garantias e decisões atuais.
+
 A camada `server/db` usa SQLite através de `node:sqlite` e SQL parametrizado,
 sem ORM, servidor HTTP ou integração do banco com a interface. Node 24.20.0
 é o ambiente verificado, com SQLite 3.53.4 incorporado. A escolha elimina

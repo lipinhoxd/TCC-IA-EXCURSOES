@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
@@ -56,7 +56,8 @@ afterEach(() => {
 
 describe('migrations e persistência', () => {
   it('cria as sete entidades e reaplica sem perder dados', () => {
-    expect(db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).toHaveLength(8);
+    expect(db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((row) => row.name))
+      .toEqual(expect.arrayContaining(['users', 'excursions', 'reservations', 'payments', 'seat_holds', 'refunds', 'audit_events', 'schema_migrations']));
     expect(migrate(db)).toBe(0);
     expect(db.prepare('SELECT email FROM users').get()?.email).toBe(user.email);
     expect(db.prepare('PRAGMA foreign_key_check').all()).toEqual([]);
@@ -80,6 +81,9 @@ describe('migrations e persistência', () => {
 
   it('detecta alteração ou remoção de migration já aplicada', () => {
     const directory = temporaryDirectory();
+    for (const name of readdirSync(new URL('../server/db/migrations/', import.meta.url))) {
+      writeFileSync(join(directory, name), readFileSync(new URL(`../server/db/migrations/${name}`, import.meta.url)));
+    }
     writeFileSync(join(directory, '001_initial.sql'), '-- altered');
     expect(() => migrate(db, directory)).toThrow('Migration alterada');
     expect(() => migrate(db, temporaryDirectory())).toThrow('Histórico');
@@ -87,12 +91,12 @@ describe('migrations e persistência', () => {
 
   it('reverte DDL e histórico quando uma migration falha', () => {
     const directory = temporaryDirectory();
-    const initial = readFileSync(new URL('../server/db/migrations/001_initial.sql', import.meta.url));
-    writeFileSync(join(directory, '001_initial.sql'), initial);
-    writeFileSync(join(directory, '002_broken.sql'), 'CREATE TABLE should_rollback (id INTEGER); INVALID SQL;');
+    const names = readdirSync(new URL('../server/db/migrations/', import.meta.url));
+    for (const name of names) writeFileSync(join(directory, name), readFileSync(new URL(`../server/db/migrations/${name}`, import.meta.url)));
+    writeFileSync(join(directory, '999_broken.sql'), 'CREATE TABLE should_rollback (id INTEGER); INVALID SQL;');
     expect(() => migrate(db, directory)).toThrow();
     expect(db.prepare("SELECT name FROM sqlite_master WHERE name = 'should_rollback'").get()).toBeUndefined();
-    expect(db.prepare('SELECT count(*) AS total FROM schema_migrations').get()?.total).toBe(1);
+    expect(db.prepare('SELECT count(*) AS total FROM schema_migrations').get()?.total).toBe(names.length);
   });
 
   it('atualiza timestamp e reverte operações em conjunto', () => {

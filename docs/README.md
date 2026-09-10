@@ -1,9 +1,8 @@
-# Fundação técnica — AGT-001
+# Execução local da plataforma experimental
 
-Aplicação web mínima em TypeScript. Exibe apenas o nome da aplicação e uma mensagem
-de desenvolvimento. A AGT-002 acrescenta persistência SQLite exclusiva do Node.js,
-sem API HTTP ou funcionalidades de negócio. Consulte [Persistência](./persistencia.md)
-para criar o banco, entender o modelo e conhecer seus limites.
+Aplicação TypeScript com fundação web (AGT-001), persistência SQLite (AGT-002) e
+cadastro, login, perfil e estrutura interna de recuperação de acesso (AGT-003).
+Consulte [Persistência](./persistencia.md) e [Autenticação](./autenticacao.md).
 
 ## Executar localmente
 
@@ -12,11 +11,19 @@ Na raiz do repositório:
 
 ```powershell
 npm ci
+npm run db:migrate
+npm run dev:api
+```
+
+Em outro terminal, na mesma raiz:
+
+```powershell
 npm run dev
 ```
 
-Acesse http://127.0.0.1:5173. Encerre com `Ctrl+C`. A porta é fixa: se estiver
-ocupada, libere-a ou informe outra com `npm run dev -- --port 5174`.
+Acesse http://127.0.0.1:5173. Encerre os dois processos com `Ctrl+C`. A API escuta
+em `127.0.0.1:3001`; o Vite encaminha `/api` para ela. Para mudar a porta do
+frontend com `--port`, ajuste também `APP_ORIGIN` e reinicie a API.
 
 Não é necessário criar `.env` para iniciar. Para personalizar o nome público:
 
@@ -43,11 +50,15 @@ npm run preview
 
 `npm run check` reúne lint, testes e build (que inclui a verificação de tipos).
 `npm run test:watch` executa testes continuamente durante desenvolvimento.
-O lint não permite avisos. Os testes usam Vitest e DOM simulado por jsdom.
+O lint não permite avisos. Os testes usam Vitest, jsdom, SQLite isolado e servidores
+HTTP temporários. Hashes usam os parâmetros reais de segurança, sem enfraquecimento
+para testes; a suíte pode levar dezenas de segundos.
 O TypeScript verifica código, testes e configuração do Vite sem emitir arquivos.
 
 O build gera `dist/`, ignorado pelo Git. `preview` disponibiliza esse build em
 http://127.0.0.1:4173 para verificação local e não é um servidor de produção.
+Para autenticar no preview, mantenha a API em execução e configure
+`APP_ORIGIN=http://127.0.0.1:4173` no ambiente da API, reiniciando-a.
 Os servidores locais escutam somente em `127.0.0.1` por padrão.
 
 ## Organização e evolução
@@ -56,7 +67,11 @@ Os servidores locais escutam somente em `127.0.0.1` por padrão.
 - `src/app/`: composição da interface inicial.
 - `src/config/`: leitura da configuração pública.
 - `src/styles.css`: estilos básicos da página.
-- `tests/`: testes técnicos automatizados, sem casos de negócio.
+- `src/auth/`: formulários de acesso e cliente HTTP, sem segredos persistidos no navegador.
+- `server/auth/`: validação, hash, sessão, perfil e recuperação internos.
+- `server/http/`: rotas, configuração, cookies e limites de requisições.
+- `server/main.ts`: inicialização da API local.
+- `tests/`: testes de fundação, persistência, autenticação, interface e HTTP.
 - `server/db/`: conexão SQLite, transações e migrations; não importado pelo frontend.
 - `docs/`: instruções técnicas e relatório desta entrega.
 - `TCC/`: documentação experimental existente, preservada.
@@ -68,8 +83,8 @@ Não há dependências de execução da aplicação no navegador. A persistênci
 
 Novos módulos devem ser introduzidos conforme as atividades autorizadas, mantendo
 separação entre interface e configuração. A persistência utiliza SQLite e SQL
-parametrizado sem ORM. Framework de interface, API, autenticação, hospedagem e
-integrações dependem dos requisitos das próximas atividades e da supervisão humana.
+parametrizado sem ORM. A API utiliza HTTP nativo do Node. Hospedagem, entrega de
+recuperação e demais integrações permanecem pendentes de definição humana.
 
 O caminho `README.md` na raiz já existia como diretório e foi preservado; por isso
 as instruções estão neste arquivo.
