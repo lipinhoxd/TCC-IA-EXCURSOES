@@ -2,3 +2,5 @@ ID,Categoria,Duracao_Minutos,Tentativas,Testes_Executados,Testes_Aprovados,Teste
 AGT-001,Configuracao_Infraestrutura,8.52,2,6,6,0,1,Sim,Nao,Nao_aplicavel,AP-1,7971f06
 AGT-002,Banco_Dados_Persistencia,4.47,1,48,48,0,0,Nao,Nao,Nao_aplicavel,AP-1,08075d2
 AGT-003,Autenticacao_Controle_Acesso,18.58,1,103,103,0,0,Nao,Nao,Nao_aplicavel,AP-1,9f5c038
+AGT-004,Interface_UI_Navegacao_Publica,PENDENTE,1,118,118,0,PENDENTE,PENDENTE,Nao,Nao_aplicavel,AP-1,41fba49
+AGT-005,Administracao_Excursoes_CRUD,PENDENTE,PENDENTE,198,198,0,PENDENTE,Sim,Sim,Requisito_Arquitetura,AP-3,c66cd36
