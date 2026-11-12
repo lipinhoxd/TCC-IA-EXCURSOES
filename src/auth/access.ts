@@ -141,6 +141,10 @@ export async function mountAccess(root: HTMLElement, request: ApiRequest = apiRe
       void request('/api/auth/logout', 'POST', {}).then(() => { currentUser = undefined; show('login'); message('Sessão encerrada.'); })
         .catch(() => message('Não foi possível encerrar a sessão. Tente novamente.', true)).finally(() => { busy = false; });
     }));
+    if (user.role === 'admin') {
+      const manage = document.createElement('a'); manage.href = '#/admin/excursoes';
+      manage.textContent = 'Gerenciar excursões'; manage.className = 'text-link'; section.append(manage);
+    }
   }
 
   start('Verificando acesso…');

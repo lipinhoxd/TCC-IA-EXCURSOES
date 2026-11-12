@@ -5,6 +5,7 @@ import { AuthService, SESSION_TTL } from '../auth/service.ts';
 import { AuthError } from '../auth/errors.ts';
 import type { HttpConfig } from './config.ts';
 import { RateLimit } from './rate-limit.ts';
+import type { ExcursionService } from '../excursions/service.ts';
 
 function sessionCookie(config: HttpConfig, token: string, maxAge: number): string {
   return `${config.cookieName}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${config.secureCookies ? '; Secure' : ''}`;
@@ -48,7 +49,7 @@ function readJson(request: IncomingMessage): Promise<unknown> {
   });
 }
 
-export function createAuthServer(auth: AuthService, config: HttpConfig) {
+export function createAuthServer(auth: AuthService, config: HttpConfig, excursions?: ExcursionService) {
   const limiter = new RateLimit();
   let inFlight = 0;
   const server = createServer({ maxHeaderSize: 16384 }, (request, response) => {
@@ -70,6 +71,17 @@ export function createAuthServer(auth: AuthService, config: HttpConfig) {
       if (method === 'GET' && path === '/api/admin/access') {
         auth.requireAdmin(token);
         return send(response, 200, { allowed: true });
+      }
+      const excursionRoute = /^\/api\/admin\/excursions(?:\/([^/?#]+))?$/.exec(path);
+      if (excursions && excursionRoute) {
+        // Autoriza antes de ler corpo ou consultar o registro; o serviço revalida na transação.
+        auth.requireAdmin(token);
+        const id = excursionRoute[1];
+        if (method === 'GET') return send(response, 200, id ? { excursion: excursions.get(token, id) } : { excursions: excursions.list(token) });
+        if ((method !== 'POST' || id) && (method !== 'PATCH' || !id)) throw new AuthError(404, 'Recurso não encontrado.');
+        if (request.headers.origin !== config.origin || request.headers['x-requested-with'] !== 'excursion-web') throw new AuthError(403, 'Origem não permitida.');
+        const value = await readJson(request);
+        return send(response, id ? 200 : 201, { excursion: id ? excursions.update(token, id, value) : excursions.create(token, value) });
       }
       const routes = ['/api/auth/register', '/api/auth/login', '/api/auth/logout', '/api/auth/recovery', '/api/auth/reset'];
       if (!(method === 'POST' && routes.includes(path)) && !(method === 'PATCH' && path === '/api/me')) {

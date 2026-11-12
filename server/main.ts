@@ -3,11 +3,13 @@ import { migrate } from './db/migrate.ts';
 import { AuthService } from './auth/service.ts';
 import { httpConfig } from './http/config.ts';
 import { createAuthServer } from './http/app.ts';
+import { ExcursionService } from './excursions/service.ts';
 
 const config = httpConfig(process.env);
 const db = openDatabase(process.env.DATABASE_PATH ?? './data/excursoes.sqlite');
 try { migrate(db); } catch (error) { db.close(); throw error; }
-const server = createAuthServer(new AuthService(db), config);
+const auth = new AuthService(db);
+const server = createAuthServer(auth, config, new ExcursionService(db, auth));
 server.on('error', () => {
   console.error('Não foi possível iniciar a API local. Verifique a porta 3001.');
   db.close();
