@@ -8,7 +8,7 @@ Data da decisão: 11/11/2026 (decisão dos pesquisadores).
    AGT-001 a AGT-004 como AP-1 e AGT-005 como AP-3. O estado final está preservado
    na tag Git `piloto-codex` (commit `093c9ee`, branch `docs/registro-agt-004-005`).
 2. **Reinício do desenvolvimento do sistema com o Claude Code** como único agente,
-   em um novo repositório, a partir da mesma especificação. O TCC continua o mesmo;
+   em um novo repositório (`TCC-IA-EXCURSOES-CLAUDE`). O TCC continua o mesmo;
    apenas a execução experimental recomeça.
 
 ## Tratamento metodológico
@@ -18,8 +18,8 @@ Data da decisão: 11/11/2026 (decisão dos pesquisadores).
 - O código do piloto não é reutilizado no novo repositório.
 - **Contato prévio do agente com o piloto:** o Claude Code leu o código, os registros
   e os relatórios do piloto antes do reinício. Isso é uma ameaça à validade e consta na Seção 3.2.
-- A especificação (hoje fora do repositório, na pasta BPMTRIP) deve ser copiada para o
-  novo repositório como parte da linha de base.
+- A especificação original (pasta BPMTRIP) não estava disponível; o novo repositório tem uma
+  especificação reescrita pelo agente a partir do Capítulo 4 do TCC (commit da linha de base `da3de13`).
 - O agente também redige parte da documentação do trabalho, sob revisão dos pesquisadores;
   a classificação AP-1/AP-2/AP-3/RP continua exclusiva dos pesquisadores.
 - Prazo: entrega prevista para o fim de novembro de 2026. Data de corte proposta
