@@ -1,99 +1,22 @@
-# Execução local da plataforma experimental
+# Ficha AGT-004 — Estrutura pública da plataforma (estudo piloto, Codex)
 
-Aplicação TypeScript com fundação web (AGT-001), persistência SQLite (AGT-002) e
-cadastro, login, perfil e estrutura interna de recuperação de acesso (AGT-003).
-Consulte [Persistência](./persistencia.md) e [Autenticação](./autenticacao.md).
-Área pública e relatório da retomada: [AGT-004](./AGT-004-relatorio.md).
+Fonte: registros do piloto (`TCC-IA-EXCURSOES/TCC/registros-agente/AGT-00X.md`, `TCC/metricas/METRICAS.csv` e `git log`, apenas leitura de documentos, sem leitura de código) e texto do TCC. Consulta feita em 13/11/2026 com autorização do pesquisador; ver ameaça à validade no diário (Entrada 34). Campo sem dado verificável: **[DADO NÃO REGISTRADO]**.
 
-## Executar localmente
-
-Pré-requisitos: Node.js 24.20.0 ou superior da série 24 e npm 11.
-Na raiz do repositório:
-
-```powershell
-npm ci
-npm run db:migrate
-npm run dev:api
-```
-
-Em outro terminal, na mesma raiz:
-
-```powershell
-npm run dev
-```
-
-Acesse http://127.0.0.1:5173. Encerre os dois processos com `Ctrl+C`. A API escuta
-em `127.0.0.1:3001`; o Vite encaminha `/api` para ela. Para mudar a porta do
-frontend com `--port`, ajuste também `APP_ORIGIN` e reinicie a API.
-
-Não é necessário criar `.env` para iniciar. Para personalizar o nome público:
-
-```powershell
-Copy-Item .env.example .env.local
-```
-
-Edite `VITE_APP_NAME` em `.env.local` e reinicie o servidor. Em produção, a alteração
-requer um novo build. O nome ausente, vazio ou composto por espaços usa o padrão.
-As variáveis `VITE_*` são públicas e podem ser incorporadas ao JavaScript entregue
-ao navegador. Nunca use esse prefixo para segredos. Nenhuma credencial é necessária
-nesta etapa. Arquivos `.env` e suas variantes locais são ignorados pelo Git; somente
-`.env.example` pode ser versionado. Isso não substitui revisão antes de um commit.
-
-## Verificações e build
-
-```powershell
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npm run preview
-```
-
-`npm run check` reúne lint, testes e build (que inclui a verificação de tipos).
-`npm run test:watch` executa testes continuamente durante desenvolvimento.
-O lint não permite avisos. Os testes usam Vitest, jsdom, SQLite isolado e servidores
-HTTP temporários. Hashes usam os parâmetros reais de segurança, sem enfraquecimento
-para testes; a suíte pode levar dezenas de segundos.
-O TypeScript verifica código, testes e configuração do Vite sem emitir arquivos.
-
-O build gera `dist/`, ignorado pelo Git. `preview` disponibiliza esse build em
-http://127.0.0.1:4173 para verificação local e não é um servidor de produção.
-Para autenticar no preview, mantenha a API em execução e configure
-`APP_ORIGIN=http://127.0.0.1:4173` no ambiente da API, reiniciando-a.
-Os servidores locais escutam somente em `127.0.0.1` por padrão.
-
-## Organização e evolução
-
-- `src/main.ts`: ponto de entrada e montagem da aplicação.
-- `src/app/`: composição da interface inicial.
-- `src/public/`: páginas públicas, navegação por hash e componentes compartilhados.
-- `src/config/`: leitura da configuração pública.
-- `src/styles.css`: estilos básicos da página.
-- `src/auth/`: formulários de acesso e cliente HTTP, sem segredos persistidos no navegador.
-- `server/auth/`: validação, hash, sessão, perfil e recuperação internos.
-- `server/http/`: rotas, configuração, cookies e limites de requisições.
-- `server/main.ts`: inicialização da API local.
-- `tests/`: testes de fundação, persistência, autenticação, interface e HTTP.
-- `server/db/`: conexão SQLite, transações e migrations; não importado pelo frontend.
-- `docs/`: instruções técnicas e relatório desta entrega.
-- `TCC/`: documentação experimental existente, preservada.
-
-O arquivo `package-lock.json` fixa a árvore de dependências; use `npm ci` para
-reproduzir a instalação. Dependências de ferramentas são de desenvolvimento.
-Não há dependências de execução da aplicação no navegador. A persistência usa
-`node:sqlite`, incluído no Node.js, sem pacote adicional.
-
-Novos módulos devem ser introduzidos conforme as atividades autorizadas, mantendo
-separação entre interface e configuração. A persistência utiliza SQLite e SQL
-parametrizado sem ORM. A API utiliza HTTP nativo do Node. Hospedagem, entrega de
-recuperação e demais integrações permanecem pendentes de definição humana.
-
-O caminho `README.md` na raiz já existia como diretório e foi preservado; por isso
-as instruções estão neste arquivo.
-
-## Referências técnicas consultadas
-
-- [Vite: início](https://vite.dev/guide/)
-- [Vite: variáveis de ambiente](https://vite.dev/guide/env-and-mode)
-- [Vitest: início](https://main.vitest.dev/guide/)
-- [typescript-eslint: configuração](https://typescript-eslint.io/getting-started/)
+| Campo | Valor |
+| --- | --- |
+| ID e título | AGT-004 — Estrutura pública da plataforma |
+| Estudo | Piloto (OpenAI Codex, VS Code) |
+| Objetivo | Área pública (Home, Excursões, Sobre, Como funciona, Contato), cabeçalho, rodapé e integração com a autenticação. |
+| Comando inicial | Instrução original na Seção 5 do registro do piloto (não reproduzida aqui) |
+| Critérios de aceitação | Lista de 35 critérios na Seção 4 do registro do piloto (`TCC/registros-agente/AGT-004.md`, repositório `TCC-IA-EXCURSOES`, tag `piloto-codex`), sem marcação individual de atendimento. |
+| Testes executados e resultado | 118 testes automatizados, todos aprovados |
+| Lint, tipos e build | Lint, verificação de tipos e build executados (informado no TCC como aprovados); inspeção visual de páginas, navegação, cabeçalho, rodapé e responsividade |
+| Número de tentativas | 1 (a interrupção por limite de uso não foi contada como nova tentativa) |
+| Duração | Início 10/09/2026 14:39:24; fim e duração: PENDENTE na planilha do piloto, **[DADO NÃO REGISTRADO]** |
+| Pausas ou interrupções | Interrompida por limite temporário de uso do Codex; retomada sem reinício; não contada como tentativa nem falha |
+| Intervenção humana | Não |
+| Versão do agente | OpenAI Codex (VS Code); modelo e versão do Codex: **[DADO NÃO REGISTRADO]** |
+| Ambiente | **[DADO NÃO REGISTRADO]** (versão do Node.js da execução) |
+| Commit | `41fba49` |
+| Evidências | Registro do piloto (`TCC/registros-agente/AGT-004.md`), `TCC/metricas/METRICAS.csv` do piloto e `git log` |
+| Classificação final | AP-1 (decisão do pesquisador, informada no TCC e na planilha do piloto) |
